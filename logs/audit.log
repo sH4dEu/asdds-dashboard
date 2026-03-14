@@ -1,0 +1,11 @@
+{"level":"info","message":"✓ Scheduled tasks initialized","timestamp":"2026-02-02T12:45:41.028Z"}
+{"level":"info","message":"\n╔════════════════════════════════════════════════════════════╗\n║  Asset Drift Detection System                              ║\n║  Server started successfully                               ║\n║  Port: 3000                                                     ║\n║  Environment: development                                      ║\n║  Access: http://localhost:3000                              ║\n╚════════════════════════════════════════════════════════════╝\n  ","timestamp":"2026-02-02T12:45:41.034Z"}
+{"level":"info","message":"✓ MongoDB connected successfully","timestamp":"2026-02-02T12:45:41.049Z"}
+{"level":"info","message":{"ip":"::1","method":"GET","timestamp":"2026-02-02T12:45:58.112Z","url":"/"},"timestamp":"2026-02-02T12:45:58.112Z"}
+{"level":"info","message":{"ip":"::1","method":"GET","timestamp":"2026-02-02T12:45:58.246Z","url":"/styles.css"},"timestamp":"2026-02-02T12:45:58.246Z"}
+{"level":"info","message":{"ip":"::1","method":"GET","timestamp":"2026-02-02T12:45:58.256Z","url":"/script.js"},"timestamp":"2026-02-02T12:45:58.256Z"}
+{"level":"info","message":{"ip":"::1","method":"GET","timestamp":"2026-02-02T12:45:58.753Z","url":"/api/drift/list"},"timestamp":"2026-02-02T12:45:58.753Z"}
+{"level":"info","message":{"ip":"::1","method":"DELETE","timestamp":"2026-02-02T12:46:03.887Z","url":"/api/drift/clear/all"},"timestamp":"2026-02-02T12:46:03.887Z"}
+{"level":"info","message":{"ip":"::1","method":"GET","timestamp":"2026-02-02T12:46:05.176Z","url":"/api/drift/list"},"timestamp":"2026-02-02T12:46:05.176Z"}
+{"level":"info","message":{"ip":"::1","method":"POST","timestamp":"2026-02-02T12:46:10.183Z","url":"/api/scan/progress"},"timestamp":"2026-02-02T12:46:10.183Z"}
+{"level":"info","message":{"ip":"::1","method":"GET","timestamp":"2026-02-02T12:46:29.532Z","url":"/api/drift/list"},"timestamp":"2026-02-02T12:46:29.532Z"}

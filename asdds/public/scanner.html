@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lightweight Security Scanner</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>body{padding:16px;font-family:Arial} input{padding:8px;width:60%} button{padding:8px 12px;margin-left:8px;cursor:pointer} #status{margin-top:12px;padding:8px;background:#f0f0f0;border-radius:4px} .scan-item{border:1px solid #ddd;padding:8px;margin:8px 0;border-radius:4px} .status-starting{background:#e3f2fd} .status-spidering{background:#fff3e0} .status-passive{background:#f3e5f5} .status-active{background:#fce4ec} .status-done{background:#e8f5e9} .status-error{background:#ffebee}</style>
+</head>
+<body>
+  <h1>Lightweight Web Security Scanner</h1>
+  <div>
+    <input id="target" placeholder="http://localhost:3000 or https://example.com" />
+    <button id="startBtn">Start Scan</button>
+  </div>
+  <div id="status">No scans yet.</div>
+  <div id="scans"></div>
+
+  <script src="/scanner.js"></script>
+</body>
+</html>

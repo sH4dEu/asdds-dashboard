@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alerts Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body { padding: 18px; font-family: Arial, sans-serif; }
+    .grid { display:flex; gap:16px; }
+    .panel { flex:1; background:#fff; border-radius:6px; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,.08);} 
+    .alert-high { border-left:4px solid #e53e3e; padding-left:8px }
+    .alert-medium { border-left:4px solid #dd6b20; padding-left:8px }
+    .alert-low { border-left:4px solid #38a169; padding-left:8px }
+    .list-item { padding:8px 4px; border-bottom:1px solid #eee }
+    .muted { color:#666; font-size:0.9em }
+  </style>
+</head>
+<body>
+  <h1>Attack Surface & Alerts</h1>
+  <div class="grid">
+    <div class="panel" style="flex:2">
+      <h3>Recent Alerts</h3>
+      <div id="alertsList">Loading...</div>
+    </div>
+    <div class="panel" style="flex:1">
+      <h3>Assets</h3>
+      <div id="assetsList">Loading...</div>
+    </div>
+  </div>
+
+  <script src="/alerts-dashboard.js"></script>
+</body>
+</html>

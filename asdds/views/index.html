@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASDDS Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">🛡️ ASDDS</h1>
+      <p class="nav-subtitle">Attack Surface Drift Detection System</p>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section id="dashboard">
+      <div class="dashboard-header">
+        <h2>Dashboard</h2>
+        <div class="header-buttons">
+          <button class="btn btn-info" id="networkScanBtn" onclick="startNetworkScan(event)">🌐 Network Scan</button>
+          <button class="btn btn-warning" id="webScanBtn" onclick="startWebScan(event)">🕸️ Web Scan</button>
+          <button class="btn btn-secondary" id="exportWebBtn" onclick="exportWebReport()">📤 Export Web Report</button>
+          <button class="btn btn-danger" onclick="clearAllIssues()">🗑️ Clear Issues</button>
+        </div>
+      </div>
+
+      <div id="progressContainer" class="progress-container" style="display:none;">
+        <div class="progress-header">
+          <h3>📊 Scan Progress</h3>
+          <span class="progress-time">Elapsed: <span id="elapsedTime">0s</span></span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-percentage" id="progressPercentage">0%</div>
+        <div class="progress-status" id="progressStatus">Starting scan...</div>
+        <div class="progress-details" id="progressDetails"></div>
+      </div>
+
+      <section class="targets-section" id="targetsSection" style="display:none;">
+        <div class="section-header">
+          <h3>🖥️ System Being Scanned</h3>
+        </div>
+        <div class="targets-container" id="targetsContainer">
+        </div>
+      </section>
+
+      <!-- Advanced Scan Modal -->
+      <div id="advancedScanModal" class="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+        <div class="modal-content" style="background:#fff; padding:20px; width:480px; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+          <h3>⚙️ Advanced Web Scan</h3>
+          <p>Enter external target URL to scan. You must confirm you have permission to scan the target.</p>
+          <div style="margin-top:10px;">
+            <label for="advancedTarget">Target URL</label>
+            <input id="advancedTarget" type="text" placeholder="https://example.com" style="width:100%; padding:8px; margin-top:6px;" />
+          </div>
+          <div style="margin-top:10px;">
+            <label><input id="advancedConsent" type="checkbox" /> I confirm I have explicit permission to scan this target.</label>
+          </div>
+          <div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
+            <button class="btn btn-secondary" onclick="closeAdvancedScan()">Cancel</button>
+            <button class="btn btn-primary" onclick="runAdvancedScan()">Run Scan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Risk Score</div>
+          <div class="stat-value" id="riskScore">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Vulnerabilities</div>
+          <div class="stat-value high" id="vulnCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Open Ports</div>
+          <div class="stat-value medium" id="portCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Threats Detected</div>
+          <div class="stat-value" id="threatCount">0</div>
+        </div>
+      </div>
+
+      <section class="vulnerabilities-section">
+        <div class="section-header">
+          <h3>🔴 Vulnerabilities & Services</h3>
+        </div>
+        <div id="vulnerabilitiesList" class="vulnerabilities-list">
+          <span class="empty-state">No vulnerabilities detected yet</span>
+        </div>
+      </section>
+
+      <section class="scanruns-section">
+        <div class="section-header">
+          <h3>🔎 Recent Scan Runs</h3>
+        </div>
+        <div id="scanRunsSection" style="margin-top:12px">
+          <div class="muted">No scan runs yet</div>
+        </div>
+      </section>
+
+      <section class="threats-section">
+        <div class="section-header">
+          <h3>⚠️ Security Threats Detected</h3>
+        </div>
+        <div id="threatsList" class="threats-list">
+          <span class="empty-state">No threats detected yet</span>
+        </div>
+      </section>
+
+      <section class="firewall-section">
+        <div class="section-header">
+          <h3>🛡️ Firewall Status</h3>
+        </div>
+        <div id="firewallStatus" class="firewall-info">
+          <span class="empty-state">Firewall scan not yet performed</span>
+        </div>
+      </section>
+
+      <section class="recommendations-section">
+        <div class="section-header">
+          <h3>📋 Security Recommendations</h3>
+        </div>
+        <div id="recommendationsList" class="recommendations-list">
+          <span class="empty-state">No recommendations yet</span>
+        </div>
+      </section>
+
+      <section class="chart-section">
+        <h3>📊 Drift Timeline</h3>
+        <canvas id="timelineChart"></canvas>
+      </section>
+
+      <section class="table-section">
+        <div class="section-header">
+          <h3>📋 All Detected Issues</h3>
+          <span class="empty-state" id="emptyState">No issues detected yet</span>
+        </div>
+        <div class="table-wrapper">
+          <table id="driftTable">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Value</th>
+                <th>Severity</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
